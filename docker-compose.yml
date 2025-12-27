@@ -1,0 +1,46 @@
+services:
+  app:
+    # Use the image built by the GitHub Action (GHCR) or build locally
+    image: ${APP_IMAGE:-ghcr.io/jonathan210805/bidtik_1:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bidtik-app
+    restart: unless-stopped
+    # Load environment variables from the project's .env file
+    # (variables here can be overridden by the explicit 'environment' block below)
+    env_file:
+      - .env
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      # Set your domain for correct URL generation (optional)
+      # APP_URL: https://example.com
+      # Database config (defaults to sqlite if not provided)
+      DB_CONNECTION: mariadb
+      DB_HOST: mariadb
+      DB_PORT: 3307
+      DB_DATABASE: bidtik_db
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      # Run migrations automatically on start (optional)
+      RUN_MIGRATIONS: "false"
+    volumes:
+      - app_storage:/var/www/html/storage
+      - app_database:/var/www/html/database
+    # expose:
+    #   - "80"
+    # networks:
+    #   - default
+    #   - proxy
+
+volumes:
+  app_storage:
+  app_database:
+
+
+networks:
+  default:
+    external: true
+    # Set NPM network name via env var if different
+    name: app-network

@@ -1,0 +1,16 @@
+node_modules
+npm-debug.log
+Dockerfile*
+.dockerignore
+.git
+.gitignore
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+vendor
+tests
+.env
+docker-compose.yml
+*.md
+**/*.md
