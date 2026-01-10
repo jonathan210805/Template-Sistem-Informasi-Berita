@@ -116,10 +116,10 @@ public function adminDashboard()
 
     $publishBulanIni = Berita::whereMonth('created_at', now()->month)->count();
 
-    // 🔥 TOTAL VIEW SEMUA BERITA
+    //TOTAL VIEW SEMUA BERITA
     $totalViews = NewsView::count();
 
-    // 🔥 BERITA PALING BANYAK DIBACA
+    //BERITA PALING BANYAK DIBACA
     $beritaTerpopuler = NewsView::selectRaw('berita_id, COUNT(*) as total_view')
         ->groupBy('berita_id')
         ->orderByDesc('total_view')
@@ -127,7 +127,7 @@ public function adminDashboard()
         ->take(5)
         ->get();
 
-    // 🔁 Aktivitas terakhir
+    //Aktivitas terakhir
     $aktivitas = Berita::latest('updated_at')
         ->take(5)
         ->get(['id', 'judul', 'updated_at']);
