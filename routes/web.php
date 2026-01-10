@@ -7,9 +7,7 @@
     use App\Http\Controllers\HeroController;
     use App\Http\Controllers\Auth\AuthenticatedSessionController;
     /*
-    |--------------------------------------------------------------------------
     | ROUTE PUBLIC
-    |--------------------------------------------------------------------------
     */
 
     Route::get('/', [BeritaController::class, 'Homepage'])->name('home');
@@ -19,73 +17,9 @@
 
     Route::get('/profil', fn () => Inertia::render('Profilepage'))->name('profil');
 
-    Route::get('/contact', function () {
-        $contacts = [
-            [
-                'id' => 1,
-                'name' => 'POLDA BALI',
-                'whatsapp' => '081-234-567-890',
-                'link' => 'https://wa.me/6281234567890'
-            ],
-            [
-                'id' => 2,
-                'name' => 'POLRES BADUNG',
-                'whatsapp' => '082-345-678-901',
-                'link' => 'https://wa.me/6282345678901'
-            ],
-            [
-                'id' => 3,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-            [
-                'id' => 4,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-            [
-                'id' => 5,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-            [
-                'id' => 6,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-            [
-                'id' => 7,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-            [
-                'id' => 8,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-            [
-                'id' => 9,
-                'name' => 'POLRES DENPASAR',
-                'whatsapp' => '083-456-789-012',
-                'link' => 'https://wa.me/6283456789012'
-            ],
-        ];
-
-        return Inertia::render('Contact', [
-            'contacts' => $contacts
-        ]);
-    })->name('contact');
 
     /*
-    |--------------------------------------------------------------------------
-    | ROUTE ADMIN 
-    |--------------------------------------------------------------------------
+    ROUTE ADMIN 
     */
 
     Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
@@ -103,12 +37,11 @@
 
     });
 
-    // Public auth routes (login, register) - not protected by admin middleware
+    // Public auth routes (login, register) 
     Route::prefix('admin')->group(function () {
-        // Use a distinct name to avoid clashing with the default 'register' route in routes/auth.php
+        
         Route::get('/register', fn () => Inertia::render('auth/register'))->name('admin.register');
         // Login route is handled in auth.php
-
         Route::post('/logout', [AuthController::class, 'logout'])->name('admin.logout');
     });
 

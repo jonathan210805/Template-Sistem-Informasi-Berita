@@ -10,7 +10,7 @@ const StatCard = ({ label, value }: { label: string; value: string | number }) =
 );
 
 export default function AdminDashboard() {
-    const { totalBerita, publishBulanIni, aktivitas }: any = usePage().props;
+    const { totalBerita, publishBulanIni, aktivitas, beritaTerpopuler }: any = usePage().props;
 
     return (
         <AdminLayout>
@@ -51,6 +51,25 @@ export default function AdminDashboard() {
                         ))
                     ) : (
                         <li className="text-gray-500 italic">Belum ada aktivitas</li>
+                    )}
+                </ul>
+            </div>
+            {/* Berita Terpopuler */}
+            <div className="mt-6 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+                <h2 className="mb-4 text-lg font-semibold text-gray-800">Berita Paling Banyak Dibaca</h2>
+
+                <ul className="space-y-3 text-sm">
+                    {beritaTerpopuler && beritaTerpopuler.length > 0 ? (
+                        beritaTerpopuler.map((item: any, index: number) => (
+                            <li key={item.berita_id} className="flex justify-between text-gray-700">
+                                <span>
+                                    {index + 1}. <b className="text-[#1414b8]">{item.berita?.judul ?? 'Berita tidak ditemukan'}</b>
+                                </span>
+                                <span className="font-semibold text-gray-600">{item.total_view}x dibaca</span>
+                            </li>
+                        ))
+                    ) : (
+                        <li className="text-gray-500 italic">Belum ada data pembacaan berita</li>
                     )}
                 </ul>
             </div>

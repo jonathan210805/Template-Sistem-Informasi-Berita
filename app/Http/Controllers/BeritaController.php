@@ -7,6 +7,10 @@ use Inertia\Inertia;
 use App\Models\Berita;
 use Illuminate\Support\Str;
 use App\Models\Hero;
+use App\Models\NewsView;
+
+
+
 
 class BeritaController extends Controller
 {
@@ -64,23 +68,28 @@ public function Homepage()
 
 
     // Detail berita 
-    public function show($id)
-    {
-        $berita = Berita::find($id);
+public function show($id)
+{
+    $berita = Berita::find($id);
 
-        if (!$berita) {
-            return redirect()->route('news.index');
-        }
+    if (!$berita) {
+    return redirect()->route('news.index');
+}
 
-        $detail = [
-            'id'    => $berita->id,
-            'title' => $berita->judul,
-            'desc'  => $berita->isi,
-            'day'   => $berita->created_at ? $berita->created_at->translatedFormat('l') : null,
-            'date'  => $berita->created_at ? $berita->created_at->format('d M Y') : null,
-            'time'  => $berita->created_at ? $berita->created_at->format('H:i') : null,
-            'img'   => $berita->gambar ? '/storage/' . $berita->gambar : '/polisi.jpeg',
-        ];
+// CATAT VIEW BERITA (INTI FITUR ANALITIK)
+    NewsView::create([
+        'berita_id' => $berita->id
+]);
+
+    $detail = [
+        'id'    => $berita->id,
+        'title' => $berita->judul,
+        'desc'  => $berita->isi,
+        'day'   => $berita->created_at ? $berita->created_at->translatedFormat('l') : null,
+        'date'  => $berita->created_at ? $berita->created_at->format('d M Y') : null,
+        'time'  => $berita->created_at ? $berita->created_at->format('H:i') : null,
+        'img'   => $berita->gambar ? '/storage/' . $berita->gambar : '/polisi.jpeg',
+    ];
 
         $related = Berita::where('id', '!=', $id)->latest()->take(3)->get()->map(function ($item) {
             return [
@@ -98,29 +107,40 @@ public function Homepage()
         ]);
     }
 
-    // ----- ADMIN -----
+    // ADMIN 
     
-    // ----- ADMIN DASHBOARD -----
+    //ADMIN DASHBOARD
 public function adminDashboard()
 {
-    // Total semua berita
     $totalBerita = Berita::count();
 
-    // Publish bulan ini
     $publishBulanIni = Berita::whereMonth('created_at', now()->month)->count();
 
-    //  aktivitas terakhir
+    // 🔥 TOTAL VIEW SEMUA BERITA
+    $totalViews = NewsView::count();
+
+    // 🔥 BERITA PALING BANYAK DIBACA
+    $beritaTerpopuler = NewsView::selectRaw('berita_id, COUNT(*) as total_view')
+        ->groupBy('berita_id')
+        ->orderByDesc('total_view')
+        ->with('berita:id,judul')
+        ->take(5)
+        ->get();
+
+    // 🔁 Aktivitas terakhir
     $aktivitas = Berita::latest('updated_at')
         ->take(5)
         ->get(['id', 'judul', 'updated_at']);
 
     return Inertia::render('AdminDashboard', [
-        'totalBerita'     => $totalBerita,
-        'publishBulanIni' => $publishBulanIni,
-        'aktivitas'       => $aktivitas,
+        'totalBerita'       => $totalBerita,
+        'publishBulanIni'   => $publishBulanIni,
+        'totalViews'        => $totalViews,
+        'beritaTerpopuler'  => $beritaTerpopuler,
+        'aktivitas'         => $aktivitas,
     ]);
 }
-
+    
 
     public function adminIndex()
     {
